@@ -30,6 +30,15 @@
                 padding: 0 !important;
                 width: 6.5in !important;
             }
+            /* Let the exam flow across pages. #root keeps its centered flex layout
+               from the loading screen, and Safari on iPad will not split a flex
+               item across pages, so only page one printed. */
+            html, body { height: auto !important; overflow: visible !important; }
+            #root {
+                display: block !important;
+                height: auto !important;
+                overflow: visible !important;
+            }
             /* Strip screen chrome */
             .no-print { display: none !important; }
             /* The preview wrapper — override Tailwind's max-w and centering */
